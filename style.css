@@ -1,0 +1,235 @@
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+#app {
+  background: white;
+  padding: 40px;
+  width: 90%;
+  max-width: 500px;
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+}
+
+.step {
+  display: none;
+}
+
+.step.active {
+  display: block;
+  animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 28px;
+}
+
+p {
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 20px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin: 15px 0;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  box-sizing: border-box;
+  transition: border-color 0.3s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: #667eea;
+}
+
+textarea {
+  resize: vertical;
+  font-family: inherit;
+}
+
+button {
+  background: #667eea;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  margin: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 500;
+  transition: all 0.3s;
+}
+
+button:hover {
+  background: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.4);
+}
+
+button:active {
+  transform: translateY(0);
+}
+
+.back-btn {
+  background: #95a5a6;
+  padding: 8px 16px;
+  font-size: 14px;
+  margin-bottom: 15px;
+}
+
+.back-btn:hover {
+  background: #7f8c8d;
+}
+
+/* Countdown Timer Styles */
+.countdown-timer {
+  text-align: center;
+  margin: 30px 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+  border-radius: 12px;
+}
+
+.countdown-timer > p {
+  font-size: 18px;
+  color: #444;
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.timer-display {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.time-unit {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 70px;
+}
+
+.time-value {
+  font-size: 36px;
+  font-weight: bold;
+  color: #667eea;
+  line-height: 1;
+  margin-bottom: 5px;
+}
+
+.time-label {
+  font-size: 12px;
+  color: #888;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.timer-complete {
+  font-size: 24px;
+  color: #667eea;
+  font-weight: bold;
+  text-align: center;
+  margin: 30px 0;
+}
+
+/* Story Content Styles */
+.story-content {
+  background: #f9f9f9;
+  padding: 25px;
+  border-radius: 12px;
+  margin: 20px 0;
+  line-height: 1.8;
+  border-left: 4px solid #667eea;
+}
+
+.story-content p {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.story-content em {
+  color: #888;
+  font-style: italic;
+}
+
+/* Reply Section */
+#replySection {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 2px solid #e0e0e0;
+}
+
+#replySection h3 {
+  color: #444;
+  margin-bottom: 15px;
+}
+
+#savedReply {
+  animation: slideIn 0.5s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+#savedReply strong {
+  color: #667eea;
+  display: block;
+  margin-bottom: 10px;
+}
+
+#savedReply p {
+  color: #333;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+/* Responsive Design */
+@media (max-width: 600px) {
+  #app {
+    padding: 25px;
+  }
+  
+  h2 {
+    font-size: 24px;
+  }
+  
+  .time-value {
+    font-size: 28px;
+  }
+  
+  .timer-display {
+    gap: 10px;
+  }
+  
+  .time-unit {
+    min-width: 60px;
+  }
+}

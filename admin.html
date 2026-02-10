@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Panel - Monitor & Upload</title>
+  <link rel="stylesheet" href="admin-style.css">
+</head>
+<body>
+
+<div id="admin-app">
+  
+  <!-- Login Section -->
+  <div class="admin-section" id="login-section">
+    <h1>ðŸ”’ Admin Access</h1>
+    <p>Enter password to access admin panel</p>
+    <input type="password" id="adminPassword" placeholder="Enter password" />
+    <button onclick="login()">Login</button>
+    <p class="error-msg" id="loginError"></p>
+  </div>
+
+  <!-- Admin Dashboard -->
+  <div class="admin-section hidden" id="dashboard">
+    
+    <div class="admin-header">
+      <h1>ðŸ“Š Admin Dashboard</h1>
+      <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+
+    <!-- User Responses Monitor -->
+    <div class="card">
+      <h2>ðŸ‘¤ User Responses</h2>
+      <button onclick="refreshResponses()" class="refresh-btn">ðŸ”„ Refresh</button>
+      
+      <div class="response-container">
+        <div class="response-item">
+          <strong>Name:</strong>
+          <p id="userName">-</p>
+        </div>
+        
+        <div class="response-item">
+          <strong>Sender Guess:</strong>
+          <p id="senderGuess">-</p>
+        </div>
+        
+        <div class="response-item">
+          <strong>Matched "Vel":</strong>
+          <p id="matchedVel">-</p>
+        </div>
+        
+        <div class="response-item">
+          <strong>Time on Story Page:</strong>
+          <p id="timeSpent">-</p>
+        </div>
+        
+        <div class="response-item">
+          <strong>Her Reply:</strong>
+          <div id="userReply" class="reply-box">No reply yet</div>
+          <p class="reply-timestamp" id="replyTimestamp"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Story Content Upload -->
+    <div class="card">
+      <h2>ðŸ“ Upload Story Content</h2>
+      <p>This content will be displayed after the 3-day timer completes</p>
+      
+      <div class="form-group">
+        <label for="storyTitle">Story Title (optional):</label>
+        <input type="text" id="storyTitle" placeholder="A message for you..." />
+      </div>
+      
+      <div class="form-group">
+        <label for="storyContent">Story Content:</label>
+        <textarea id="storyContent" rows="12" placeholder="Write your story here...
+
+You can use {name} to insert her name automatically.
+
+Example:
+Dear {name},
+
+Thank you for your patience and honesty..."></textarea>
+      </div>
+      
+      <div class="button-group">
+        <button onclick="saveStory()" class="save-btn">ðŸ’¾ Save Story</button>
+        <button onclick="previewStory()" class="preview-btn">ðŸ‘ï¸ Preview</button>
+        <button onclick="loadCurrentStory()" class="load-btn">ðŸ“¥ Load Current Story</button>
+      </div>
+      
+      <div id="saveStatus" class="status-msg"></div>
+    </div>
+
+    <!-- Preview Section -->
+    <div class="card hidden" id="previewCard">
+      <h2>ðŸ‘ï¸ Story Preview</h2>
+      <div id="previewContent" class="preview-box"></div>
+      <button onclick="closePreview()">Close Preview</button>
+    </div>
+
+    <!-- Timer Override -->
+    <div class="card danger-zone">
+      <h2>âš ï¸ Danger Zone</h2>
+      <p>Advanced controls - use with caution</p>
+      
+      <div class="danger-actions">
+        <button onclick="resetUserData()" class="danger-btn">ðŸ—‘ï¸ Reset User Data</button>
+        <button onclick="completeTimer()" class="danger-btn">â­ï¸ Complete Timer (Show Story Now)</button>
+        <button onclick="exportData()" class="export-btn">ðŸ“¤ Export All Data</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="admin-script.js"></script>
+</body>
+</html>

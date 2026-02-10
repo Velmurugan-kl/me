@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>A Quiet Question</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Step 1 -->
+  <div class="step active" id="step-name">
+    <h2>Hello</h2>
+    <p>Please enter your name</p>
+    <input type="text" id="herName" />
+    <button onclick="nextFromName()">Next</button>
+  </div>
+
+  <!-- Step 2 -->
+  <div class="step" id="step-sender">
+    <button class="back-btn" onclick="goBack('step-name')">â† Back</button>
+    <h2>One small question</h2>
+    <p>Who do you think sent you the card?</p>
+    <input type="text" id="senderName" />
+    <button onclick="nextFromSender()">Next</button>
+  </div>
+
+  <!-- Step 3 -->
+  <div class="step" id="step-feelings">
+    <button class="back-btn" onclick="goBack('step-sender')">â† Back</button>
+    <h2>Be honest with yourself</h2>
+    <p>Did you truly love or have a crush on him?</p>
+    <button onclick="answerFeelings(true)">Yes</button>
+    <button onclick="answerFeelings(false)">No</button>
+  </div>
+
+  <!-- Step 4A - Story with countdown -->
+  <div class="step" id="step-story">
+    <h2 id="storyTitle">Thank you for coming this far</h2>
+    <div id="countdown"></div>
+    <div id="storyText">
+      <em>The story will appear when the time comes...</em>
+    </div>
+    <div id="replySection" style="display:none;">
+      <h3>Your reply:</h3>
+      <textarea id="replyText" rows="4" placeholder="Share your thoughts..."></textarea>
+      <button onclick="saveReply()">Send Reply</button>
+      <div id="savedReply" style="display:none; margin-top:15px; padding:15px; background:#f0f0f0; border-radius:8px;">
+        <strong>Your message:</strong>
+        <p id="replyContent"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4B -->
+  <div class="step" id="step-other">
+    <h2>You did well</h2>
+    <p>
+      Thank you for your honest response.  
+      If you feel comfortable, please try to contact me directly.
+    </p>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
