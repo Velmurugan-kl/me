@@ -3,17 +3,19 @@ const API_URL = '/api/timer'; // Will work automatically on Vercel
 
 // Initialize on page load
 window.onload = async function () {
+  // ALWAYS sync with server first before doing anything
   await syncWithServer();
   
-  // Check if flow is already completed on server
+  // After syncing, check server state
   const flowCompleted = localStorage.getItem("flowCompleted");
   const timerStarted = localStorage.getItem("timerStarted");
   
   if (flowCompleted === "true" && timerStarted === "true") {
-    // Flow already completed - skip directly to story page
+    // Flow already completed on server - skip directly to story page
+    // This works across ALL browsers and devices
     checkIfShouldShowStory();
   } else {
-    // First time visitor - show the normal flow
+    // First time visitor or after reset - show the normal flow
     restoreState();
   }
 };
@@ -24,16 +26,33 @@ async function syncWithServer() {
     const response = await fetch(API_URL);
     const serverData = await response.json();
     
-    // Update localStorage with server data
-    if (serverData.timerStarted) {
-      localStorage.setItem('timerStarted', serverData.timerStarted);
+    // If server explicitly has flowCompleted=false or timerStarted=false, clear local data
+    if (serverData.flowCompleted === false || serverData.timerStarted === false) {
+      localStorage.removeItem('timerStarted');
+      localStorage.removeItem('timerStartTime');
+      localStorage.removeItem('timerCompleted');
+      localStorage.removeItem('flowCompleted');
+      localStorage.removeItem('herName');
+      localStorage.removeItem('senderName');
+      localStorage.removeItem('matchedVel');
+      localStorage.removeItem('accumulatedTime');
+      localStorage.removeItem('pageArrivalTime');
+      localStorage.removeItem('userReply');
+      localStorage.removeItem('feelings');
+      return; // Stop here, don't sync any data
+    }
+    
+    // Update localStorage with server data if flow is completed
+    if (serverData.timerStarted === true) {
+      localStorage.setItem('timerStarted', 'true');
       localStorage.setItem('timerStartTime', serverData.timerStartTime);
-      localStorage.setItem('timerCompleted', serverData.timerCompleted || 'false');
+      localStorage.setItem('timerCompleted', serverData.timerCompleted ? 'true' : 'false');
     }
     if (serverData.herName) localStorage.setItem('herName', serverData.herName);
     if (serverData.senderName) localStorage.setItem('senderName', serverData.senderName);
-    if (serverData.matchedVel !== undefined) localStorage.setItem('matchedVel', serverData.matchedVel);
-    if (serverData.flowCompleted) localStorage.setItem('flowCompleted', serverData.flowCompleted);
+    if (serverData.matchedVel !== undefined) localStorage.setItem('matchedVel', String(serverData.matchedVel));
+    if (serverData.feelings) localStorage.setItem('feelings', serverData.feelings);
+    if (serverData.flowCompleted === true) localStorage.setItem('flowCompleted', 'true');
     if (serverData.userReply) localStorage.setItem('userReply', serverData.userReply);
   } catch (error) {
     console.error('Error syncing with server:', error);
@@ -146,6 +165,11 @@ function nextFromSender() {
 
 function answerFeelings(answer) {
   if (!answer) {
+    // User answered "No" - save this to server
+    updateServer({ 
+      feelings: 'no',
+      flowCompleted: false 
+    });
     showStep("step-other");
     return;
   }
@@ -162,8 +186,9 @@ function answerFeelings(answer) {
       localStorage.setItem("timerStartTime", startTime);
       localStorage.setItem("accumulatedTime", "0");
       
-      // Sync timer start with server
+      // Sync timer start with server AND save "Yes" answer
       updateServer({
+        feelings: 'yes',
         flowCompleted: true,
         timerStarted: true,
         timerStartTime: startTime,

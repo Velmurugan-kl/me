@@ -49,6 +49,7 @@ async function refreshResponses() {
     if (serverData.herName) localStorage.setItem('herName', serverData.herName);
     if (serverData.senderName) localStorage.setItem('senderName', serverData.senderName);
     if (serverData.matchedVel !== undefined) localStorage.setItem('matchedVel', serverData.matchedVel);
+    if (serverData.feelings) localStorage.setItem('feelings', serverData.feelings);
     if (serverData.userReply) localStorage.setItem('userReply', serverData.userReply);
   } catch (error) {
     console.error('Error syncing with server:', error);
@@ -58,6 +59,8 @@ async function refreshResponses() {
   const userName = localStorage.getItem("herName") || "-";
   const senderGuess = localStorage.getItem("senderName") || "-";
   const matchedVel = localStorage.getItem("matchedVel") === "true" ? "✅ Yes" : "❌ No";
+  const feelings = localStorage.getItem("feelings") || "-";
+  const feelingsDisplay = feelings === "yes" ? "✅ Yes" : feelings === "no" ? "❌ No" : "-";
   const accumulatedTime = parseInt(localStorage.getItem("accumulatedTime")) || 0;
   
   // Format time spent
@@ -87,6 +90,7 @@ async function refreshResponses() {
   document.getElementById("userName").textContent = userName;
   document.getElementById("senderGuess").textContent = senderGuess;
   document.getElementById("matchedVel").textContent = matchedVel;
+  document.getElementById("feelings").textContent = feelingsDisplay;
   document.getElementById("timeSpent").textContent = timeSpent;
   document.getElementById("userReply").textContent = replyText;
   document.getElementById("replyTimestamp").textContent = replyTime;
@@ -180,14 +184,20 @@ async function resetUserData() {
   }
   
   if (confirm("Really sure? This will delete name, responses, timer progress, and reply!")) {
+    // Clear local storage
     localStorage.removeItem("herName");
     localStorage.removeItem("senderName");
     localStorage.removeItem("matchedVel");
+    localStorage.removeItem("feelings");
     localStorage.removeItem("accumulatedTime");
     localStorage.removeItem("pageArrivalTime");
     localStorage.removeItem("userReply");
+    localStorage.removeItem("timerStarted");
+    localStorage.removeItem("timerStartTime");
+    localStorage.removeItem("timerCompleted");
+    localStorage.removeItem("flowCompleted");
     
-    // Also reset on server
+    // Also reset on server with explicit false values
     try {
       await fetch(API_URL, {
         method: 'POST',
@@ -199,6 +209,7 @@ async function resetUserData() {
           herName: null,
           senderName: null,
           matchedVel: false,
+          feelings: null,
           flowCompleted: false,
           userReply: null
         })
